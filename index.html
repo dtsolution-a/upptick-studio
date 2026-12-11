@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Upptick Studio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.webp">
+<link rel="apple-touch-icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="lock">
+  <form id="unlock">
+    <img src="logo.webp" alt="Upptick">
+    <h1>Studio</h1>
+    <p>Enter your PIN to continue</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" required>
+    <button class="primary">Unlock</button>
+    <p id="pinError" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <img src="logo.webp" alt="Upptick">
+    <div class="brand"><b>Studio</b><span id="greeting"></span></div>
+    <button id="manage" class="icon" aria-label="Add data"></button>
+    <button id="lockNow" class="icon" aria-label="Lock"></button>
+  </header>
+
+  <nav id="clients"></nav>
+
+  <section class="calendar">
+    <div class="monthbar">
+      <label class="month"><span id="month"></span><input type="date" id="date" aria-label="Pick a date"></label>
+      <button id="today" class="chip">Today</button>
+      <button id="all" class="chip">All posts</button>
+    </div>
+    <div class="week">
+      <button id="prev" class="arrow" aria-label="Previous week">‹</button>
+      <div id="days"></div>
+      <button id="next" class="arrow" aria-label="Next week">›</button>
+    </div>
+  </section>
+
+  <main id="list"></main>
+</div>
+
+<div id="toast" role="status"></div>
+
+<dialog id="dlg">
+  <div class="dlghead"><h2>Add data</h2><button id="close" class="chip">Close</button></div>
+
+  <h3>Upload an Excel sheet</h3>
+  <p class="muted">Pick a client or type a new name. The sheet data for that client will be replaced.</p>
+  <input id="upName" list="names" placeholder="Client name">
+  <datalist id="names"></datalist>
+  <input type="file" id="file" accept=".xlsx,.xls">
+
+  <h3>Add a single post</h3>
+  <form id="addForm">
+    <input name="client" list="names" placeholder="Client name" required>
+    <input name="date" type="date" required>
+    <select name="format"><option>Reel</option><option>Static</option><option>Carousel</option><option>Story</option></select>
+    <input name="title" placeholder="Title">
+    <textarea name="caption" rows="4" placeholder="Caption"></textarea>
+    <input name="hashtags" placeholder="#hashtags">
+    <input name="link" type="url" placeholder="Google Drive link">
+    <button class="primary">Add post</button>
+  </form>
+
+  <button id="reset" class="danger">Clear changes on this phone</button>
+  <p class="muted">Uploads and added posts are saved on this phone only.</p>
+</dialog>
+
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
