@@ -69,6 +69,8 @@ $('#unlock').onsubmit = async (e) => {
   button.textContent = 'Unlock';
 };
 
+$('#showPin').onchange = (e) => { $('#pin').type = e.target.checked ? 'text' : 'password'; };
+
 $('#lockNow').onclick = () => {
   localStorage.removeItem('up_key');
   location.reload();

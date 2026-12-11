@@ -26,12 +26,16 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 .primary { background: linear-gradient(135deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--ink); font-weight: 650; box-shadow: 0 8px 24px -12px rgba(217,184,120,.7); }
 
 /* Lock screen */
-#lock { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+/* top aligned, so the phone keyboard does not cover the button */
+#lock { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: calc(clamp(20px, 11vh, 110px) + env(safe-area-inset-top)) 24px 24px; }
 #unlock { width: min(320px, 100%); display: grid; gap: 12px; text-align: center; }
 #unlock img { width: 120px; margin: 0 auto -6px; }
 #unlock h1 { margin: 0; font: 400 28px var(--serif); letter-spacing: .08em; color: var(--gold-2); }
 #unlock p { margin: 0; color: var(--muted); }
-#unlock input { text-align: center; font-size: 24px; letter-spacing: .35em; padding: 14px; }
+#unlock input { width: 100%; min-width: 0; height: 56px; padding: 0 12px; text-align: center; font-size: 20px; letter-spacing: .08em; -webkit-appearance: none; appearance: none; }
+#unlock .show { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 13.5px; }
+#unlock .show input { width: 17px; height: 17px; margin: 0; padding: 0; -webkit-appearance: auto; appearance: auto; accent-color: var(--gold); }
+@media (max-height: 520px) { #unlock img { width: 72px; } #unlock h1 { display: none; } }
 #unlock button { padding: 14px; }
 #pinError { min-height: 22px; color: #ff9b8f !important; }
 
